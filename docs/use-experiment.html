@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rsmetacheck tool analysis feedback</title>
+    <link rel="stylesheet" href="stylesheets/lab-report.css?v=8">
+    <script src="theme.js?v=2" defer></script>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="index.html">&larr; Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="ground_truth/index.html">Ground Truth Report</a>
+        <a href="ground_truth/comparison.html">Performance</a>
+        <a href="ground_truth/charts.html">Charts</a>
+    </div>
+
+    <div class="layout">
+        <nav class="toc" aria-label="On this page">
+            <div class="toc-title">On this page</div>
+            <ul>
+                <li><a href="#abstract">Abstract</a></li>
+                <li><a href="#usage-statistics">Usage Statistics</a></li>
+                <li><a href="#example-repositories">Example Repositories</a></li>
+                <li><a href="#issues-detected">Issues Detected</a></li>
+                <li><a href="#questionnaire">Questionnaire</a></li>
+                <li><a href="#form">Form</a></li>
+                <li><a href="#form-answers">Form Answers</a></li>
+                <li><a href="#results">Results</a></li>
+            </ul>
+        </nav>
+        <main class="content">
+
+    <h1>rsmetacheck tool analysis feedback</h1>
+    <p class="page-intro">
+        Feedback and ratings from the rsmetacheck-bot user study, collected through the
+        feedback form linked below. <span id="n-responses" class="mono">N</span> responses to date.
+    </p>
+
+    <hr class="section-divider">
+    <h2 id="abstract">Abstract</h2>
+    <div class="abstract">
+        <p>
+            Research Software has become a key asset for understanding and reproducing computational experiments
+            in many scientific domains. The FAIR for Research Software (FAIR4RS) principles propose a series of
+            guidelines to ensure the findability, accessibility, interoperability and reusability for software.
+            However, many source code repositories still lack structured metadata needed for discovery and reuse.
+            Furthermore, the amount of available metadata files and formats often leads to metadata inconsistencies
+            within the same code repository (e.g., different version numbers are declared in different metadata
+            files, inconsistent citation practices, etc.). In this work we assess over 1500 source code repositories
+            described with CodeMeta files (a community standard that has emerged for representing software metadata)
+            to derive a common set of pitfalls, inconsistencies and warnings in research software metadata. Each
+            pitfall is cataloged, described and associated with a set of suggestions for addressing it. A diagnosis
+            tool and bot, rsmetacheck, are proposed to aid automatically detect and track metadata issues within code
+            repositories. Our early results show promise in improving metadata quality and supporting FAIR4RS
+            compliance for research software.
+        </p>
+    </div>
+
+    <hr class="section-divider">
+    <h2 id="usage-statistics">Usage Statistics</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Count</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Repositories monitored (OEG feedback loop)</td>
+                    <td class="num">390</td>
+                    <td>OEG organization repositories currently watched by rsmetacheck-bot</td>
+                </tr>
+                <tr>
+                    <td>Pitfalls detected</td>
+                    <td class="num tbd">TBD</td>
+                    <td>Pitfall findings detected across the monitored set</td>
+                </tr>
+                <tr>
+                    <td>Warnings detected</td>
+                    <td class="num tbd">TBD</td>
+                    <td>Warning findings detected across the monitored set</td>
+                </tr>
+                <tr>
+                    <td>Issues opened</td>
+                    <td class="num tbd">TBD</td>
+                    <td>GitHub / GitLab issues opened by rsmetacheck-bot</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <hr class="section-divider">
+    <h2 id="example-repositories">Example Repositories in our Evaluation</h2>
+    <p class="answers-note">
+        TBD. Representative repositories that received rsmetacheck-bot suggestions will be listed
+        here once the evaluation set is finalized.
+    </p>
+
+    <hr class="section-divider">
+    <h2 id="issues-detected">Issues Detected</h2>
+    <div class="fig">
+        <div class="value">TBD</div>
+        <div class="label">Issues detected: pitfalls and warnings</div>
+    </div>
+    <p class="answers-note">
+        Total number of pitfall and warning findings rsmetacheck-bot has detected and reported across the
+        monitored repositories.
+    </p>
+
+    <hr class="section-divider">
+    <h2 id="questionnaire">Questionnaire</h2>
+    <ol class="questionnaire">
+        <li>Are you actively maintaining your research software metadata?</li>
+        <li>Are you familiar with FAIR principles</li>
+        <li>I found rsmetacheck-bot suggestions useful for maintaining the quality of my research software metadata</li>
+        <li>I found rsmetacheck-bot suggestions relevant to my repository and research work</li>
+        <li>rsmetacheck-bot saves me time when I need to fix the issues related to metadata</li>
+        <li>rsmetacheck-bot is easy to use and interact with on my repository (GitHub or GitLab)</li>
+        <li>rsmetacheck-bot requires little steps to use to fix and clear out all of the issues</li>
+        <li>I don't notice inconsistencies on the issues raised by rsmetacheck-bot</li>
+        <li>I am satisfied with the reports generated by rsmetacheck-bot</li>
+        <li>I would recommend rsmetacheck-bot to a colleague</li>
+        <li>I am satisfied with the way rsmetacheck-bot interacts with my repository</li>
+        <li>List the most positive aspect(s) about rsmetacheck</li>
+        <li>List the most negative aspect(s) about rsmetacheck</li>
+        <li>Optional comments: Any comment about rsmetacheck you want to share (Things you would prefer to see, recommendations etc.)</li>
+    </ol>
+    <p class="answers-note">
+        Questions 1&ndash;2 are categorical; questions 3&ndash;11 are rated on a 1&ndash;5 scale
+        (1 = strongly disagree, 5 = strongly agree); questions 12&ndash;14 are open text.
+    </p>
+
+    <hr class="section-divider">
+    <h2 id="form">Form</h2>
+    <p class="answers-note">
+        The feedback form is available at
+        <a href="https://docs.google.com/forms/d/15dMbEgylzbUmed_OG7HrWN0Ro4AxiRg6fzo-knOCqPQ/preview"
+           target="_blank" rel="noopener">rsmetacheck-bot Feedback Form</a>.
+    </p>
+
+    <hr class="section-divider">
+    <h2 id="form-answers">Form Answers</h2>
+    <p class="answers-note">
+        The responses are archived at
+        <a href="https://github.com/SoftwareUnderstanding/rsmetacheck/blob/main/docs/rsmetacheck-bot%20Feedback%20Form%20(Responses)%20-%20Form%20Responses.csv"
+           target="_blank" rel="noopener">docs/rsmetacheck-bot Feedback Form (Responses)</a>
+        (link active once the responses are pushed).
+    </p>
+
+    <hr class="section-divider">
+    <h2 id="results">Results</h2>
+    <p class="page-intro">
+        Below are the results used for the evaluation, aggregated over <span class="mono">N</span> responses.
+        Mean and median per section are shown as radar plots; the table reports each rated question.
+    </p>
+
+    <div class="charts-row">
+        <div class="chart-box radar-box">
+            <h3>Mean (out of 5)</h3>
+            <canvas id="chartMean" width="400" height="400"></canvas>
+        </div>
+        <div class="chart-box radar-box">
+            <h3>Median (out of 5)</h3>
+            <canvas id="chartMedian" width="400" height="400"></canvas>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th>Question</th>
+                    <th>Section</th>
+                    <th>mean (out of 5)</th>
+                    <th>median (out of 5)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-logos">
+            <img src="images/oeg-logo.png" alt="OEG: Ontology Engineering Group">
+            <img src="images/etsiinf-logo.png" alt="ETSIINF: Escuela T&eacute;cnica Superior de Ingenieros Inform&aacute;ticos, UPM">
+            <img src="images/upm-logo.png" alt="UPM: Universidad Polit&eacute;cnica de Madrid">
+        </div>
+        <p class="footer-attrib">Ontology Engineering Group &middot; Universidad Polit&eacute;cnica de Madrid</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        const OEG_BLUE = '#3974b4';
+        const OEG_RED = '#ef2818';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch('use-experiment.json')
+                .then(r => r.json())
+                .then(d => {
+                    document.getElementById('n-responses').textContent = d.n;
+                    buildResultsTable(d.results);
+                    renderCharts(d);
+                })
+                .catch(err => console.error('Failed to load data:', err));
+        });
+
+        let themeRenderTimer = null;
+        function onThemeChange() {
+            clearTimeout(themeRenderTimer);
+            themeRenderTimer = setTimeout(() => {
+                if (window._useData) renderCharts(window._useData);
+            }, 30);
+        }
+        window.addEventListener('themechange', onThemeChange);
+        // Fallback: re-render whenever data-theme changes, even if a cached theme.js
+        // only flips the attribute without dispatching a "themechange" event.
+        new MutationObserver(onThemeChange).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+        });
+
+        // Scrollspy: highlight the sidebar link for the section nearest the top.
+        (function initScrollspy() {
+            const links = document.querySelectorAll('.toc a[href^="#"]');
+            const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+            if (!sections.length) return;
+            let ticking = false;
+            function update() {
+                ticking = false;
+                const offset = 140;
+                let current = sections[0].id;
+                for (const s of sections) {
+                    if (s.getBoundingClientRect().top <= offset) current = s.id;
+                }
+                links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+            }
+            window.addEventListener('scroll', () => {
+                if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+            }, { passive: true });
+            update();
+        })();
+
+        function renderCharts(data) {
+            window._useData = data;
+            const cs = getComputedStyle(document.documentElement);
+            const ink = cs.getPropertyValue('--ink').trim() || '#1a1f28';
+            const line = cs.getPropertyValue('--line').trim() || '#dcd5c4';
+            const paper = cs.getPropertyValue('--paper').trim() || '#f7f4ec';
+            Chart.defaults.color = ink;
+            Chart.defaults.borderColor = line;
+            buildRadar('chartMean', data.sections.labels, data.sections.mean, OEG_BLUE, { ink, line, paper });
+            buildRadar('chartMedian', data.sections.labels, data.sections.median, OEG_RED, { ink, line, paper });
+        }
+
+        function buildResultsTable(results) {
+            const tbody = document.querySelector('#resultsTable tbody');
+            for (const r of results) {
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + esc(r.text) + '</td>' +
+                    '<td class="mono-cell">' + esc(r.section) + '</td>' +
+                    '<td class="num">' + r.mean.toFixed(1) + '</td>' +
+                    '<td class="num">' + r.median + '</td>';
+                tbody.appendChild(tr);
+            }
+        }
+
+        function buildRadar(id, labels, data, color, theme) {
+            const existing = Chart.getChart(id);
+            if (existing) existing.destroy();
+
+            new Chart(document.getElementById(id), {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: id === 'chartMean' ? 'Mean' : 'Median',
+                        data: data,
+                        backgroundColor: hexToRgba(color, 0.18),
+                        borderColor: color,
+                        pointBackgroundColor: color,
+                        pointBorderColor: theme.paper,
+                        pointHoverBackgroundColor: theme.paper,
+                        pointHoverBorderColor: color,
+                        borderWidth: 2,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: 5,
+                            ticks: { stepSize: 1, color: theme.ink, backdropColor: 'transparent', font: { size: 12 } },
+                            grid: { color: theme.line },
+                            angleLines: { color: theme.line },
+                            pointLabels: { color: theme.ink, font: { size: 13 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function hexToRgba(hex, alpha) {
+            const h = hex.replace('#', '');
+            const v = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+            const n = parseInt(v, 16);
+            return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + alpha + ')';
+        }
+
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML;
+        }
+    </script>
+</body>
+</html>
