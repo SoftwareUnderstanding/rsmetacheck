@@ -141,3 +141,10 @@ results_*/
 
 # Backup directory 
 BACKUP/
+
+# Design "philosophy" for the pages created with impeccable skills
+DESIGN.md
+PRODUCT.md
+analysis-report-html.md
+brief.md
+.impeccable

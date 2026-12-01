@@ -3,12 +3,13 @@ import copy
 import fnmatch
 import inspect
 from pathlib import Path
-from typing import Iterable, Union
+from typing import Iterable, Optional, Union
 from rsmetacheck.run_somef import CODEMETA_DEFAULT_NAME
 from rsmetacheck.config import AnalysisConfig
 from rsmetacheck.utils.pitfall_utils import extract_programming_languages
 from rsmetacheck.utils.json_ld_utils import create_pitfall_jsonld, save_individual_pitfall_jsonld
 from rsmetacheck.utils.somef_compat import normalize_somef_data
+from rsmetacheck.report import build_repository_record, write_report
 
 # Pitfalls
 from rsmetacheck.scripts.pitfalls.p001 import detect_version_mismatch
@@ -119,6 +120,20 @@ def _run_detector_with_parameters(detector_func, somef_data, file_name: str, par
     return detector_func(somef_data, file_name)
 
 
+def _report_config_notes(config: AnalysisConfig) -> list[str]:
+    """Human-readable summary of the analysis configuration for the results page."""
+    notes = []
+    if config.source_path:
+        notes.append(f"Config: {config.source_path}")
+    if config.profile:
+        notes.append(f"Profile: {config.profile}")
+    if config.ignored_checks:
+        notes.append("Ignored checks: " + ", ".join(sorted(config.ignored_checks)))
+    if config.exclude_files:
+        notes.append("Excluded source patterns: " + ", ".join(config.exclude_files))
+    return notes
+
+
 def detect_all_pitfalls(
     json_files: Iterable[Path],
     pitfalls_output_dir: Union[str, Path],
@@ -126,10 +141,13 @@ def detect_all_pitfalls(
     verbose: bool = False,
     notes_output: Union[str, Path] = None,
     analysis_config: AnalysisConfig = None,
+    report_output: Optional[Union[str, Path]] = None,
+    report_title: str = "rsmetacheck Analysis Report",
 ):
     """
     Detect all software repository pitfalls in SoMEF output files using modular detectors.
-    Now also generates individual JSON-LD files for each repository.
+    Also generates individual JSON-LD files for each repository, and a static HTML
+    results page when ``report_output`` is provided.
     """
 
     pitfalls_output_dir = Path(pitfalls_output_dir)
@@ -375,6 +393,8 @@ def detect_all_pitfalls(
     jsonld_files_created = 0
     pitfall_counts = [0] * 29
     notes_list = []
+    report_repositories = []
+    report_enabled = bool(report_output)
 
     pitfall_detectors = [
         (detect_version_mismatch, "P001"),  # Index 0 -> P001
@@ -530,29 +550,50 @@ def detect_all_pitfalls(
             except Exception as e:
                 print(f"Error creating JSON-LD for {json_file.name}: {e}")
 
+            repo_name = json_file.name
+            repo_url = "Unknown"
+            commit_id = "Unknown"
+
             try:
-                repo_name = json_file.name
                 if "full_name" in somef_data and somef_data["full_name"]:
                     for item in somef_data["full_name"]:
                         if "result" in item and "value" in item["result"]:
                             repo_name = item["result"]["value"]
                             break
-                            
-                repo_url = "Unknown"
+
                 if "code_repository" in somef_data and somef_data["code_repository"]:
                     for item in somef_data["code_repository"]:
                         if "result" in item and "value" in item["result"]:
                             repo_url = item["result"]["value"]
                             break
-                
+
                 from rsmetacheck.utils.json_ld_utils import fetch_latest_commit_id
-                commit_id = fetch_latest_commit_id(repo_url)
+                commit_id = fetch_latest_commit_id(repo_url) or "Unknown"
                 results["summary"]["evaluated_repositories"][repo_name] = {
                     "url": repo_url,
                     "commit_id": commit_id
                 }
             except Exception as e:
                 print(f"Error extracting commit ID for summary for {json_file.name}: {e}")
+
+            if report_enabled:
+                latest_version = None
+                try:
+                    from rsmetacheck.utils.json_ld_utils import fetch_latest_release_tag
+                    latest_version = fetch_latest_release_tag(repo_url)
+                except Exception as e:
+                    print(f"Warning: could not resolve latest release for {repo_name}: {e}")
+
+                report_repositories.append(
+                    build_repository_record(
+                        somef_data=somef_data,
+                        file_name=json_file.name,
+                        pitfall_results=repo_pitfall_results,
+                        languages=languages,
+                        latest_version=latest_version,
+                        commit_id=commit_id,
+                    )
+                )
 
         except json.JSONDecodeError as e:
             print(f"Error parsing JSON file {json_file}: {e}")
@@ -609,6 +650,18 @@ def detect_all_pitfalls(
     except Exception as e:
         print(f"Error writing output file: {e}")
 
+    if report_enabled:
+        saved_report = write_report(
+            report_repositories,
+            results["pitfalls & warnings"],
+            total_repos,
+            report_output,
+            title=report_title,
+            config_notes=_report_config_notes(config),
+        )
+        if saved_report:
+            print(f"HTML results page saved to: {saved_report}")
+
 
 def main(
     input_dir=None,
@@ -618,6 +671,8 @@ def main(
     verbose=False,
     notes_output=None,
     analysis_config: AnalysisConfig = None,
+    report_output=None,
+    report_title: str = "rsmetacheck Analysis Report",
 ):
     """
     Main function to run all pitfall detections.
@@ -629,6 +684,8 @@ def main(
         analysis_output (str|Path, optional): Path to save summary results JSON.
         verbose (bool, optional): Include both detected AND undetected pitfalls in JSON-LD.
         notes_output (str|Path, optional): Path to save notes JSON file.
+        report_output (str|Path, optional): Path for the HTML results page.
+        report_title (str, optional): Title shown on the HTML results page.
 
     Note: Provide either input_dir OR somef_json_paths, not both.
           If both are provided, somef_json_paths takes precedence.
@@ -666,6 +723,8 @@ def main(
         verbose,
         notes_output,
         analysis_config=analysis_config,
+        report_output=report_output,
+        report_title=report_title,
     )
 
 if __name__ == "__main__":

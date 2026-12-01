@@ -29,6 +29,7 @@
   --line: #2a3040;
   --line-strong: #3a4254;
   --blue: #7fb0e8;
+  --blue-link: #8fc0f0;
   --red: #f0716a;
   --green: #75d0a0;
   --green-bg: #12231b;
@@ -45,6 +46,7 @@
     --line: #2a3040;
     --line-strong: #3a4254;
     --blue: #7fb0e8;
+    --blue-link: #8fc0f0;
     --red: #f0716a;
     --green: #75d0a0;
     --green-bg: #12231b;
@@ -52,6 +54,20 @@
     --blue-bg: #17202c;
     color-scheme: dark;
   }
+}
+
+/* Dark theme: light-blue hover fills need dark text to hold AA contrast */
+:root[data-theme="dark"] .nav a:hover,
+:root[data-theme="dark"] .theme-toggle:hover,
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover { color: var(--paper) !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nav a:hover,
+  :root:not([data-theme="light"]) .theme-toggle:hover,
+  :root:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+  :root:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+  :root:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover { color: var(--paper) !important; }
 }
 
 * { box-sizing: border-box; }
@@ -112,7 +128,7 @@ code, .mono { font-family: var(--mono); }
 
 /* Table shell — a ruled sheet, no shadow */
 .table-container {
-  max-width: 95%; margin: 0 auto; overflow-x: auto;
+  max-width: 95%; margin: 0 auto; overflow-x: auto; padding: 10px 12px;
   border: 1px solid var(--line-strong); border-radius: 3px; background: var(--paper-raised);
 }
 table { width: 100%; border-collapse: collapse; background: var(--paper-raised); }
@@ -244,3 +260,77 @@ html.theming, html.theming * {
 .legend { max-width: 860px; margin: 8px auto 12px auto; font: 12px/1.5 var(--mono); color: var(--muted); }
 .num { text-align: right; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
 .mono-cell { font-family: var(--mono); white-space: nowrap; }
+
+/* USE experiment page */
+.abstract { max-width: 860px; margin: 0 auto 22px auto; text-align: justify; color: var(--ink); line-height: 1.7; }
+.abstract p { margin: 0; }
+.questionnaire { max-width: 860px; margin: 0 auto 14px auto; padding-left: 1.6em; color: var(--ink); }
+.questionnaire li { margin-bottom: 8px; padding-left: 4px; }
+.answers-note { max-width: 860px; margin: 0 auto 22px auto; color: var(--muted); font-size: 0.92em; }
+.tbd { color: var(--muted); font-style: italic; }
+.fig {
+  max-width: 860px; margin: 0 auto 10px auto; text-align: center;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+.fig .value { font-family: var(--mono); font-size: 2.2em; color: var(--blue-link, var(--blue)); line-height: 1.1; }
+.fig .label { font: 600 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.radar-box { flex: 1 1 400px; max-width: 460px; }
+.radar-box canvas { max-width: 460px !important; margin: 0 auto; display: block; }
+
+/* Sidebar table of contents (USE experiment page) */
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex; align-items: flex-start; gap: 36px;
+}
+.toc {
+  position: sticky; top: 20px;
+  flex: 0 0 190px; padding-top: 4px;
+  transform: translateX(min(0px, calc((1240px - 100vw) / 3)));
+}
+.toc-title {
+  font: 600 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); padding: 0 12px 8px;
+  border-bottom: 1px solid var(--line-strong); margin-bottom: 8px;
+}
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc a {
+  display: block; padding: 6px 12px;
+  font: 600 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.toc a:hover { color: var(--ink); background: var(--paper-raised); }
+.toc a.active { color: var(--blue); border-left-color: var(--blue); }
+.content { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .toc { position: static; flex: none; margin-bottom: 24px; transform: none; }
+  .toc ul { display: flex; flex-wrap: wrap; }
+  .toc a { border-left: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 3px; margin: 2px; }
+  .toc a.active { border-color: var(--blue); }
+}
+
+/* Site footer — OEG / ETSIINF / UPM institutional logos (per oeg-upm/corporative-image) */
+.site-footer {
+  max-width: 1200px; margin: 64px auto 28px; padding-top: 26px;
+  border-top: 1px solid var(--line-strong); text-align: center;
+}
+.footer-logos {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 20px 56px;
+}
+.footer-logos img { height: 78px; width: auto; max-width: 200px; object-fit: contain; }
+.footer-attrib {
+  margin: 18px 0 0; font: 600 11px/1.5 var(--mono);
+  letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+}
+:root[data-theme="dark"] .footer-logos img { filter: brightness(1.45) saturate(1.1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .footer-logos img { filter: brightness(1.45) saturate(1.1); }
+}
+@media (max-width: 640px) {
+  .footer-logos { gap: 16px 32px; }
+  .footer-logos img { height: 58px; }
+}
