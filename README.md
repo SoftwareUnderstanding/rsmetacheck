@@ -17,6 +17,8 @@ license template placeholders to broken URLs and improperly formatted metadata f
 
 You can visit our [catalog](https://softwareunderstanding.github.io/rsmetacheck/) to see in details what these pitfalls are, where are they usually detected and how to fix them.
 
+Every run also writes a self-contained HTML results page (`analysis_report.html`) listing the repositories analysed with their latest release, latest commit, the metadata files the checks had available and every finding with its evidence and suggested fix. Pass `--no-report` to skip it.
+
 ### Supported Pitfall Types
 
 The tool detects the following categories of issues:

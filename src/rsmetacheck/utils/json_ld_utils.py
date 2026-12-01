@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -8,6 +9,53 @@ from typing import Dict, List
 from urllib.error import HTTPError, URLError
 
 from rsmetacheck import __version__ as rsmetacheck_version
+
+
+_RELEASE_TAG_CACHE: Dict[str, str] = {}
+_GITHUB_AUTH_CACHE: Dict[str, str] = {}
+
+
+def _github_authorization() -> str:
+    """
+    Return the GitHub Authorization header value, if one is available.
+
+    Looks at GITHUB_TOKEN / GH_TOKEN first, then falls back to the GitHub token
+    configured for SoMEF (~/.somef/config.json), which is what most users of
+    this tool already have. Without a token the GitHub API is rate limited to a
+    handful of requests per hour, which is not enough for batch analyses.
+    """
+    if "value" in _GITHUB_AUTH_CACHE:
+        return _GITHUB_AUTH_CACHE["value"]
+
+    authorization = ""
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        token = token.strip()
+        authorization = token if token.lower().startswith(("token ", "bearer ")) else f"token {token}"
+
+    if not authorization:
+        config_file = Path.home() / ".somef" / "config.json"
+        try:
+            with open(config_file, "r", encoding="utf-8") as f:
+                stored = json.load(f).get("GitHubAuthorization")
+            if isinstance(stored, str) and stored.strip():
+                authorization = stored.strip()
+        except (OSError, json.JSONDecodeError, AttributeError):
+            pass
+
+    _GITHUB_AUTH_CACHE["value"] = authorization
+    return authorization
+
+
+def _github_headers() -> Dict[str, str]:
+    headers = {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "application/vnd.github+json",
+    }
+    authorization = _github_authorization()
+    if authorization:
+        headers["Authorization"] = authorization
+    return headers
 
 
 def _fetch_gitlab_commit_id(host: str, project_path: str) -> str:
@@ -48,10 +96,7 @@ def fetch_latest_commit_id(repo_url: str) -> str:
             
             api_url = f"https://api.github.com/repos/{owner}/{repo}/commits/HEAD"
             try:
-                req = urllib.request.Request(
-                    api_url, 
-                    headers={'User-Agent': 'Mozilla/5.0'}
-                )
+                req = urllib.request.Request(api_url, headers=_github_headers())
                 with urllib.request.urlopen(req, timeout=10) as response:
                     data = json.loads(response.read().decode('utf-8'))
                     return data.get('sha', 'Unknown')
@@ -69,6 +114,91 @@ def fetch_latest_commit_id(repo_url: str) -> str:
             return _fetch_gitlab_commit_id(host, project_path)
 
     return "Unknown"
+
+
+def _fetch_github_release_tag(owner: str, repo: str) -> str:
+    """
+    Fetch the latest release tag from GitHub, falling back to the first tag
+    in the repository when no GitHub release has been published.
+    """
+    endpoints = (
+        (f"https://api.github.com/repos/{owner}/{repo}/releases/latest", "tag_name"),
+        (f"https://api.github.com/repos/{owner}/{repo}/tags?per_page=1", "tag"),
+    )
+    headers = _github_headers()
+    for api_url, key in endpoints:
+        try:
+            req = urllib.request.Request(api_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=10) as response:
+                data = json.loads(response.read().decode("utf-8"))
+        except (URLError, HTTPError, json.JSONDecodeError, TimeoutError):
+            continue
+
+        if isinstance(data, dict):
+            tag = data.get(key)
+            if isinstance(tag, str) and tag.strip():
+                return tag.strip()
+        elif isinstance(data, list) and data and isinstance(data[0], dict):
+            tag = data[0].get("name")
+            if isinstance(tag, str) and tag.strip():
+                return tag.strip()
+
+    return "Unknown"
+
+
+def _fetch_gitlab_release_tag(host: str, project_path: str) -> str:
+    """Fetch the newest tag from a GitLab instance (GitLab API v4)."""
+    encoded_path = urllib.parse.quote(project_path, safe="")
+    api_url = f"{host}/api/v4/projects/{encoded_path}/repository/tags?per_page=1"
+    try:
+        req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        if isinstance(data, list) and data and isinstance(data[0], dict):
+            tag = data[0].get("name")
+            if isinstance(tag, str) and tag.strip():
+                return tag.strip()
+    except (URLError, HTTPError, json.JSONDecodeError, TimeoutError):
+        pass
+    return "Unknown"
+
+
+def fetch_latest_release_tag(repo_url: str, use_cache: bool = True) -> str:
+    """
+    Fetch the latest release (or tag) of a repository.
+
+    Supports GitHub and GitLab (gitlab.com and self-hosted). Returns the tag
+    name, or 'Unknown' when the repository is unreachable or has no tags.
+    Results are cached per URL for the lifetime of the process because a single
+    analysis run may mention the same repository more than once.
+    """
+    if not repo_url or repo_url == "Unknown":
+        return "Unknown"
+
+    if use_cache and repo_url in _RELEASE_TAG_CACHE:
+        return _RELEASE_TAG_CACHE[repo_url]
+
+    tag = "Unknown"
+    if "github.com" in repo_url:
+        match = re.search(r"github\.com/([^/]+)/([^/]+)", repo_url)
+        if match:
+            owner, repo = match.groups()
+            if repo.endswith(".git"):
+                repo = repo[:-4]
+            tag = _fetch_github_release_tag(owner, repo)
+
+    elif repo_url.startswith("https://"):
+        parsed = urllib.parse.urlparse(repo_url)
+        host = f"{parsed.scheme}://{parsed.netloc}"
+        project_path = parsed.path.strip("/")
+        if project_path.endswith(".git"):
+            project_path = project_path[:-4]
+        if project_path:
+            tag = _fetch_gitlab_release_tag(host, project_path)
+
+    if use_cache:
+        _RELEASE_TAG_CACHE[repo_url] = tag
+    return tag
 
 
 def extract_software_info_from_somef(somef_data: Dict) -> Dict:

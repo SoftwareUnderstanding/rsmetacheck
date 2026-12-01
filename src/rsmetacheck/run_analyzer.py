@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Union, Iterable
+from typing import Iterable, Optional, Union
 from rsmetacheck.detect_pitfalls_main import main
 from rsmetacheck.config import AnalysisConfig
 
@@ -11,6 +11,8 @@ def run_analysis(
     verbose: bool = False,
     notes_output: Union[str, Path] = None,
     analysis_config: AnalysisConfig = None,
+    report_output: Optional[Union[str, Path]] = None,
+    report_title: str = "rsmetacheck Analysis Report",
 ):
     """
     Run metadata analysis using existing code.
@@ -22,6 +24,8 @@ def run_analysis(
         analysis_file: Path to save summary results JSON
         verbose: bool indicating if both detected and undetected checks should be logged.
         notes_output: Path to save notes JSON file.
+        report_output: Path for the static HTML results page (None disables it).
+        report_title: Title used on the HTML results page.
     """
     print(f"\nRunning analysis...")
 
@@ -36,6 +40,8 @@ def run_analysis(
                 verbose=verbose,
                 notes_output=notes_output,
                 analysis_config=analysis_config,
+                report_output=report_output,
+                report_title=report_title,
             )
         else:
             print(f"Error: {somef_input} is not a valid directory")
@@ -49,4 +55,6 @@ def run_analysis(
             verbose=verbose,
             notes_output=notes_output,
             analysis_config=analysis_config,
+            report_output=report_output,
+            report_title=report_title,
         )
