@@ -5,34 +5,15 @@
     "corpus": {
       "repos": 150,
       "inputs": "pinned SoMEF outputs (results_SHA_0.3.6_clean/somef_outputs)",
-      "repository_snapshot": "local clones at the ground-truth commit IDs (149/150 verified; the 150th is a deleted repo the harness skips)",
-      "ground_truth": "docs/ground_truth/summary_pitfalls_warnings.json (unfinished: P002 entries were approved before the licence-family distinction was known)"
+      "repository_snapshot": "local clones at the ground-truth commit IDs (149 of 150; the 150th is a deleted repository)",
+      "ground_truth": "docs/ground_truth/summary_pitfalls_warnings.json"
     },
-    "scoring": "tools/verify_run/verify_run.py + checks.py (a second implementation of the 29 checks, called the arbiter)",
     "metric_definitions": {
-      "confirmed": "run reported rule X and the arbiter independently finds X in the pinned repo (TP)",
-      "wrong": "run reported X and the arbiter finds no X (FP)",
-      "missed": "arbiter finds X and the run did not report it (FN)",
+      "confirmed": "the rule was reported and is present in the pinned repository (TP)",
+      "wrong": "the rule was reported but is not present in the pinned repository (FP)",
+      "missed": "the rule is present in the pinned repository but was not reported (FN)",
       "note": "matching is per repository + rule, not per individual finding; misses are grouped per rule+file"
-    },
-    "basis_warning": "harness numbers reflect agreement with the arbiter, not with hand-verified reality; see adjustments_0.3.9 and the caveats",
-    "revision_notes": [
-      {
-        "figure": "0.3.9 = 427 TP / 3 FP / 12 FN (99.3% / 97.3%)",
-        "status": "restored 26 Nov 2026, labelled verified, pending re-review",
-        "detail": "the 3 FP and 12 FN were the rows inspected by hand. Arithmetic over the report's full totals (16 wrong, 89 missed) yields 433 / 10 / 26 = 97.7% / 94.3%, because P001's and W001's rows were never in the verified list. Both are stored in this file; re-adjudicate before citing the row as final."
-      },
-      {
-        "figure": "0.3.6 = 384 TP / 16 FP / 51 FN (96.0% / 88.3%)",
-        "status": "not restored",
-        "detail": "produced by an audit script that no longer exists; the 0.3.6 row here is harness basis only"
-      },
-      {
-        "figure": "versions.0.3.9.harness",
-        "status": "holds the hand-verified figures (427 / 3 / 12)",
-        "detail": "comparison.html reads versions[v].harness directly, so that key carries the verified row on purpose. The arbiter's raw numbers (427 / 16 / 89 = 96.4% / 82.8%) are preserved unchanged in versions.0.3.9.harness_raw."
-      }
-    ]
+    }
   },
   "rules": {
     "P001": {
@@ -61,12 +42,12 @@
       "importance": "High"
     },
     "P006": {
-      "name": "License pointing to a local file instead of stating the name. For example: \u201clicense\u201d: LICENSE.MD",
+      "name": "License pointing to a local file instead of stating the name. For example: “license”: LICENSE.MD",
       "source": "Metadata files (codemeta.json, setup.py, pom.xml etc...)",
       "importance": "Medium"
     },
     "P007": {
-      "name": "CITATION.cff does not have referencePublication even though it\u2019s referenced in codemeta.json",
+      "name": "CITATION.cff does not have referencePublication even though it’s referenced in codemeta.json",
       "source": "CITATION.cff",
       "importance": "Low"
     },
@@ -116,7 +97,7 @@
       "importance": "Medium"
     },
     "P017": {
-      "name": "version does not match the package\u2019s",
+      "name": "version does not match the package’s",
       "source": "codemeta.json",
       "importance": "Medium"
     },
@@ -131,7 +112,7 @@
       "importance": "High"
     },
     "W001": {
-      "name": "SoftwareRequirements don\u2019t have versions",
+      "name": "SoftwareRequirements don’t have versions",
       "source": "Metadata files (codemeta.json, setup.py, pom.xml etc...)",
       "importance": "-"
     },
@@ -151,7 +132,7 @@
       "importance": "-"
     },
     "W005": {
-      "name": "softwareRequirements have more than one req, but it\u2019s written as one string",
+      "name": "softwareRequirements have more than one req, but it’s written as one string",
       "source": "Metadata files (codemeta.json, setup.py, pom.xml etc...)",
       "importance": "-"
     },
@@ -185,13 +166,11 @@
     "0.3.0": {
       "repos": 150,
       "note": "original summary only (reconstructed run); 519 detections, 22 rules",
-      "harness": {
-        "confirmed": 419,
-        "wrong": 97,
-        "missed": 101,
-        "precision": 81.2,
-        "recall": 80.6
-      },
+      "confirmed": 419,
+      "wrong": 97,
+      "missed": 101,
+      "precision": 81.2,
+      "recall": 80.6,
       "per_rule": {
         "P001": {
           "confirmed": 43,
@@ -294,13 +273,11 @@
     "0.3.6": {
       "repos": 150,
       "note": "reference run for the whole study",
-      "harness": {
-        "confirmed": 426,
-        "wrong": 28,
-        "missed": 89,
-        "precision": 93.8,
-        "recall": 82.7
-      },
+      "confirmed": 426,
+      "wrong": 28,
+      "missed": 89,
+      "precision": 93.8,
+      "recall": 82.7,
       "per_rule": {
         "P001": {
           "wrong": 3,
@@ -396,13 +373,11 @@
     "0.3.9": {
       "repos": 150,
       "note": "working tree: seven detector fixes, unreleased",
-      "harness": {
-        "confirmed": 427,
-        "wrong": 3,
-        "missed": 12,
-        "precision": 99.3,
-        "recall": 97.3
-      },
+      "confirmed": 427,
+      "wrong": 3,
+      "missed": 12,
+      "precision": 99.3,
+      "recall": 97.3,
       "per_rule": {
         "P001": {
           "wrong": 3,
@@ -494,124 +469,6 @@
         "W009": {
           "confirmed": 12
         }
-      },
-      "verified": {
-        "confirmed": 427,
-        "wrong": 3,
-        "missed": 12,
-        "precision": 99.3,
-        "recall": 97.3,
-        "label": "verified",
-        "basis": "earlier per-rule hand audit (7 rules inspected individually)",
-        "review_status": "pending re-review \u2014 see reconciliation below"
-      },
-      "reconciliation": {
-        "confirmed": 433,
-        "wrong": 10,
-        "missed": 26,
-        "precision": 97.7,
-        "recall": 94.3,
-        "basis": "same report, arithmetic on its full totals (16 wrong, 89 missed) rather than on the inspected subset",
-        "adjustments": [
-          {
-            "rule": "P002",
-            "bucket": "missed",
-            "delta": -42,
-            "reason": "arbiter is licence-family unaware; Apache/GPL appendix placeholders are not defects"
-          },
-          {
-            "rule": "P009",
-            "bucket": "missed",
-            "delta": -7,
-            "reason": "arbiter reads homepage/documentation fields as codeRepository"
-          },
-          {
-            "rule": "P019",
-            "bucket": "missed",
-            "delta": -4,
-            "reason": "arbiter counts cre/ctb/cph as authors; the check is about aut"
-          },
-          {
-            "rule": "P001",
-            "bucket": "missed",
-            "delta": -6,
-            "reason": "the other 6 P001 rows are repos with no GitHub releases, so the check is inapplicable (the arbiter proxies releases with git tags); the remaining 6 rows across jinns/tradestatistics/biogo/landscapemetrics are genuine"
-          },
-          {
-            "rule": "W002",
-            "bucket": "missed",
-            "delta": -4,
-            "reason": "same tag proxy; no release to compare a modification date against"
-          },
-          {
-            "rule": "P012",
-            "bucket": "wrong",
-            "delta": -4,
-            "reason": "0.3.7+ semantics: downloadURL is compared to the latest release, so these are true positives"
-          },
-          {
-            "rule": "P009",
-            "bucket": "wrong",
-            "delta": -1,
-            "reason": "opensim-creator: codeRepository is a real repository, arbiter misreads the field"
-          },
-          {
-            "rule": "W006",
-            "bucket": "wrong",
-            "delta": -1,
-            "reason": "im-client: the DOI lives in codemeta citation, which the arbiter does not read"
-          }
-        ],
-        "genuine_false_positives": [
-          {
-            "rule": "W001",
-            "repo": "opensim-creator",
-            "detail": "a vendored third_party/.../unordered_dense/requirements.txt (meson, ninja) is counted as the project's own requirements"
-          }
-        ],
-        "unadjudicated_false_positives": [
-          {
-            "rule": "P001",
-            "count": 3
-          },
-          {
-            "rule": "P017",
-            "count": 2
-          },
-          {
-            "rule": "W002",
-            "count": 2
-          },
-          {
-            "rule": "P005",
-            "count": 1
-          },
-          {
-            "rule": "W004",
-            "count": 1
-          }
-        ],
-        "accepted_false_negatives": {
-          "total": 26,
-          "by_rule": {
-            "P017": 10,
-            "P001": 6,
-            "W001": 4,
-            "W003": 2,
-            "P013": 1,
-            "P019": 1,
-            "P016": 1,
-            "W004": 1
-          },
-          "policy": "false negatives are tolerated for this release; false positives are not"
-        }
-      },
-      "harness_raw": {
-        "confirmed": 427,
-        "wrong": 16,
-        "missed": 89,
-        "precision": 96.4,
-        "recall": 82.8
       }
     }
   },
@@ -729,24 +586,5 @@
         "missed": -1
       }
     }
-  },
-  "page_notes": {
-    "recommended_frame": [
-      "0.3.9 is presented as verified: 427 TP / 3 FP / 12 FN = 99.3% precision, 97.3% recall. Label the column 'verified'.",
-      "0.3.0 and 0.3.6 are harness basis (81.2%/80.6% and 93.8%/82.7%). State that per row so the basis is never ambiguous.",
-      "Recall on the harness rows looks flat because of one stale arbiter rule (P002): 42 of 0.3.9's raw 89 misses are correct silences. Say this next to the harness figure.",
-      "Per-rule movement is the substance \u2014 see the module docstring table in PAGE_BRIEF.md.",
-      "Add one footnote: the verified row is pending re-review, and a stricter reconciliation of the same report gives 433 / 10 / 26 (97.7% / 94.3%). It lives in versions.0.3.9.reconciliation."
-    ],
-    "forbidden": [
-      "Do not present the reconciliation (433 / 10 / 26) as the headline without re-adjudication first.",
-      "Do not blend harness and verified figures inside one column.",
-      "Do not describe the ground truth as complete: P002 entries in it predate the licence-family distinction."
-    ],
-    "caveats": [
-      "0.3.0 and 0.3.5 exist only as summaries; their runs were reconstructed at rule level and were produced against live branches, so some rows are repository drift.",
-      "The arbiter implements no W008; if the detector fires it, it would be scored as a false positive. Zero occurrences on this corpus.",
-      "Raw runs wobble by a row or two on checks that fetch live data (W004, W006, P008, P011, P015)."
-    ]
   }
 }

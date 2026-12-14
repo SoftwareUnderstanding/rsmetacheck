@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "runs": 108,
+    "period_start": "2026-07-14",
+    "period_end": "2026-12-02",
+    "latest_run": "20261202_003859",
+    "source": "oeg-rsmetacheck.zip"
+  },
+  "repositories_monitored": 350,
+  "repositories_with_issues": 347,
+  "issues_opened": 354,
+  "pitfalls": {
+    "current": 24,
+    "cumulative": 32
+  },
+  "warnings": {
+    "current": 62,
+    "cumulative": 78
+  },
+  "issues_detected": {
+    "current": 86,
+    "cumulative": 110
+  },
+  "codes": {
+    "pitfall": 6,
+    "warning": 4
+  },
+  "examples": [
+    {
+      "repo": "oeg-upm/Software-Quality-Observatory-Orchestrator",
+      "url": "https://github.com/oeg-upm/Software-Quality-Observatory-Orchestrator",
+      "findings": 7,
+      "pitfalls": 3,
+      "warnings": 4,
+      "issue_url": "https://github.com/oeg-upm/Software-Quality-Observatory-Orchestrator/issues/16"
+    },
+    {
+      "repo": "oeg-upm/TINTOlib",
+      "url": "https://github.com/oeg-upm/TINTOlib",
+      "findings": 5,
+      "pitfalls": 2,
+      "warnings": 3,
+      "issue_url": "https://github.com/oeg-upm/TINTOlib/issues/24"
+    },
+    {
+      "repo": "oeg-upm/fair_ontologies",
+      "url": "https://github.com/oeg-upm/fair_ontologies",
+      "findings": 4,
+      "pitfalls": 1,
+      "warnings": 3,
+      "issue_url": "https://github.com/oeg-upm/fair_ontologies/issues/273"
+    },
+    {
+      "repo": "oeg-upm/soca",
+      "url": "https://github.com/oeg-upm/soca",
+      "findings": 4,
+      "pitfalls": 1,
+      "warnings": 3,
+      "issue_url": "https://github.com/oeg-upm/soca/issues/133"
+    },
+    {
+      "repo": "dgarijo/Widoco",
+      "url": "https://github.com/dgarijo/Widoco",
+      "findings": 4,
+      "pitfalls": 1,
+      "warnings": 3,
+      "issue_url": "https://github.com/dgarijo/Widoco/issues/831"
+    },
+    {
+      "repo": "oeg-upm/PODIO",
+      "url": "https://github.com/oeg-upm/PODIO",
+      "findings": 3,
+      "pitfalls": 2,
+      "warnings": 1,
+      "issue_url": "https://github.com/oeg-upm/PODIO/issues/4"
+    },
+    {
+      "repo": "oeg-upm/cq4oe-benchmark",
+      "url": "https://github.com/oeg-upm/cq4oe-benchmark",
+      "findings": 3,
+      "pitfalls": 0,
+      "warnings": 3,
+      "issue_url": "https://github.com/oeg-upm/cq4oe-benchmark/issues/49"
+    },
+    {
+      "repo": "oeg-upm/eWoT",
+      "url": "https://github.com/oeg-upm/eWoT",
+      "findings": 2,
+      "pitfalls": 1,
+      "warnings": 1,
+      "issue_url": "https://github.com/oeg-upm/eWoT/issues/3"
+    },
+    {
+      "repo": "oeg-upm/astrea-web",
+      "url": "https://github.com/oeg-upm/astrea-web",
+      "findings": 2,
+      "pitfalls": 1,
+      "warnings": 1,
+      "issue_url": "https://github.com/oeg-upm/astrea-web/issues/13"
+    },
+    {
+      "repo": "oeg-upm/DeltaCimApp",
+      "url": "https://github.com/oeg-upm/DeltaCimApp",
+      "findings": 2,
+      "pitfalls": 1,
+      "warnings": 1,
+      "issue_url": "https://github.com/oeg-upm/DeltaCimApp/issues/52"
+    }
+  ]
+}

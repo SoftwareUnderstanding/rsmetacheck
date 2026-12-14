@@ -73,23 +73,23 @@
             <tbody>
                 <tr>
                     <td>Repositories monitored (OEG feedback loop)</td>
-                    <td class="num">390</td>
+                    <td class="num" id="us-repos">350</td>
                     <td>OEG organization repositories currently watched by rsmetacheck-bot</td>
                 </tr>
                 <tr>
                     <td>Pitfalls detected</td>
-                    <td class="num tbd">TBD</td>
-                    <td>Pitfall findings detected across the monitored set</td>
+                    <td class="num" id="us-pitfalls">24</td>
+                    <td id="us-pitfalls-desc">Latest run; 32 distinct pitfalls detected overall</td>
                 </tr>
                 <tr>
                     <td>Warnings detected</td>
-                    <td class="num tbd">TBD</td>
-                    <td>Warning findings detected across the monitored set</td>
+                    <td class="num" id="us-warnings">62</td>
+                    <td id="us-warnings-desc">Latest run; 78 distinct warnings detected overall</td>
                 </tr>
                 <tr>
                     <td>Issues opened</td>
-                    <td class="num tbd">TBD</td>
-                    <td>GitHub / GitLab issues opened by rsmetacheck-bot</td>
+                    <td class="num" id="us-issues">354</td>
+                    <td id="us-issues-desc">Across 347 repositories</td>
                 </tr>
             </tbody>
         </table>
@@ -97,20 +97,30 @@
 
     <hr class="section-divider">
     <h2 id="example-repositories">Example Repositories in our Evaluation</h2>
-    <p class="answers-note">
-        TBD. Representative repositories that received rsmetacheck-bot suggestions will be listed
-        here once the evaluation set is finalized.
+    <div class="table-container">
+        <table id="examplesTable">
+            <thead>
+                <tr>
+                    <th>Repository</th>
+                    <th>Findings</th>
+                    <th>Issue</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <p class="answers-note" id="examples-note">
+        Repositories with the most findings in the evaluation, each linked to the issue opened by rsmetacheck-bot.
     </p>
 
     <hr class="section-divider">
     <h2 id="issues-detected">Issues Detected</h2>
     <div class="fig">
-        <div class="value">TBD</div>
+        <div class="value" id="fig-issues">110</div>
         <div class="label">Issues detected: pitfalls and warnings</div>
     </div>
-    <p class="answers-note">
-        Total number of pitfall and warning findings rsmetacheck-bot has detected and reported across the
-        monitored repositories.
+    <p class="answers-note" id="fig-issues-note">
+        Distinct pitfall and warning findings detected from 2026-07-14 to 2026-12-02; 86 in the latest run.
     </p>
 
     <hr class="section-divider">
@@ -211,7 +221,41 @@
                     renderCharts(d);
                 })
                 .catch(err => console.error('Failed to load data:', err));
+
+            fetch('usage-stats.json')
+                .then(r => r.json())
+                .then(u => {
+                    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                    set('us-repos', u.repositories_monitored);
+                    set('us-pitfalls', u.pitfalls.current);
+                    set('us-pitfalls-desc', 'Latest run; ' + u.pitfalls.cumulative + ' distinct pitfalls detected overall');
+                    set('us-warnings', u.warnings.current);
+                    set('us-warnings-desc', 'Latest run; ' + u.warnings.cumulative + ' distinct warnings detected overall');
+                    set('us-issues', u.issues_opened);
+                    set('us-issues-desc', 'Across ' + u.repositories_with_issues + ' repositories');
+                    set('fig-issues', u.issues_detected.cumulative);
+                    set('fig-issues-note', 'Distinct pitfall and warning findings detected from ' + u.meta.period_start + ' to ' + u.meta.period_end + '; ' + u.issues_detected.current + ' in the latest run.');
+                    buildExamples(u.examples);
+                })
+                .catch(err => console.error('Failed to load usage stats:', err));
         });
+
+        function buildExamples(examples) {
+            const tbody = document.querySelector('#examplesTable tbody');
+            if (!tbody) return;
+            for (const e of examples) {
+                const tr = document.createElement('tr');
+                const issueNum = e.issue_url ? e.issue_url.split('/').pop() : '';
+                const issueCell = e.issue_url
+                    ? '<a href="' + e.issue_url + '" target="_blank" rel="noopener">#' + issueNum + '</a>'
+                    : '';
+                tr.innerHTML =
+                    '<td><a href="' + e.url + '" target="_blank" rel="noopener">' + esc(e.repo) + '</a></td>' +
+                    '<td class="num">' + e.findings + ' <span class="tbd">(' + e.pitfalls + 'P / ' + e.warnings + 'W)</span></td>' +
+                    '<td class="mono-cell">' + issueCell + '</td>';
+                tbody.appendChild(tr);
+            }
+        }
 
         let themeRenderTimer = null;
         function onThemeChange() {

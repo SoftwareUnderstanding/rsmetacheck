@@ -73,16 +73,16 @@
             const tbody = document.querySelector('#summaryTable tbody');
             const order = ['0.3.0', '0.3.6', '0.3.9'];
             for (const v of order) {
-                const h = versions[v] && versions[v].harness;
-                if (!h) continue;
+                const e = versions[v];
+                if (!e) continue;
                 const tr = document.createElement('tr');
                 tr.innerHTML =
                     '<td class="mono-cell">' + v + '</td>' +
-                    '<td class="num">' + h.confirmed + '</td>' +
-                    '<td class="num">' + h.wrong + '</td>' +
-                    '<td class="num">' + h.missed + '</td>' +
-                    '<td class="num">' + fmt(h.precision) + '%</td>' +
-                    '<td class="num">' + fmt(h.recall) + '%</td>';
+                    '<td class="num">' + e.confirmed + '</td>' +
+                    '<td class="num">' + e.wrong + '</td>' +
+                    '<td class="num">' + e.missed + '</td>' +
+                    '<td class="num">' + fmt(e.precision) + '%</td>' +
+                    '<td class="num">' + fmt(e.recall) + '%</td>';
                 tbody.appendChild(tr);
             }
         }
